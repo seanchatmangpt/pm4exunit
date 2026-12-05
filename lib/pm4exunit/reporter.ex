@@ -44,6 +44,7 @@ defmodule Pm4ExUnit.Reporter do
         ""
       else
         message = Enum.join(violations, "; ")
+
         "<failure message=\"#{escape_xml(message)}\">#{escape_xml(Enum.join(violations, "\n"))}</failure>"
       end
 

@@ -35,7 +35,9 @@ defmodule Pm4ExUnit.Temporal do
           success: false,
           actual_seconds: nil,
           max_seconds: max_seconds,
-          violations: ["SLA start activity #{inspect(from_str)} was not observed in the event stream."],
+          violations: [
+            "SLA start activity #{inspect(from_str)} was not observed in the event stream."
+          ],
           diagnostics: %{}
         }
 
@@ -44,7 +46,9 @@ defmodule Pm4ExUnit.Temporal do
           success: false,
           actual_seconds: nil,
           max_seconds: max_seconds,
-          violations: ["SLA end activity #{inspect(to_str)} was not observed in the event stream."],
+          violations: [
+            "SLA end activity #{inspect(to_str)} was not observed in the event stream."
+          ],
           diagnostics: %{}
         }
 
@@ -95,11 +99,13 @@ defmodule Pm4ExUnit.Temporal do
   defp get_activity(_), do: ""
 
   defp get_timestamp(%{timestamp: %DateTime{} = dt}), do: dt
+
   defp get_timestamp(%{"time:timestamp" => dt_str}) when is_binary(dt_str) do
     case DateTime.from_iso8601(dt_str) do
       {:ok, dt, _} -> dt
       _ -> DateTime.utc_now()
     end
   end
+
   defp get_timestamp(_), do: DateTime.utc_now()
 end

@@ -76,7 +76,14 @@ defmodule Pm4ExUnit.MixProjectTest do
       events = Pm4ExUnit.Session.get_events(session)
       result = Pm4ExUnit.Conformance.evaluate(events, [[:step_a]])
 
-      tap = Pm4ExUnit.Reporter.format_tap("test_tap", result.success, result.violations, result.diagnostics)
+      tap =
+        Pm4ExUnit.Reporter.format_tap(
+          "test_tap",
+          result.success,
+          result.violations,
+          result.diagnostics
+        )
+
       assert tap =~ "TAP version 13"
       assert tap =~ "ok 1 - test_tap"
     end

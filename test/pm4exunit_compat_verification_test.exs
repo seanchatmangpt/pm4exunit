@@ -41,7 +41,9 @@ defmodule Pm4ExUnit.CompatVerificationTest do
       assert Enum.empty?(result.violations)
     end
 
-    test "refutes trace violating execution sequence and catches missing transition", %{pm4_session: session} do
+    test "refutes trace violating execution sequence and catches missing transition", %{
+      pm4_session: session
+    } do
       register_object(session, "order_1002", "order", %{"total_amount" => 120.00})
 
       # Skipping :payment_captured and :items_packed directly to :order_shipped
@@ -55,7 +57,9 @@ defmodule Pm4ExUnit.CompatVerificationTest do
       refute_conformance(session, valid_fsm, min_fitness: 1.0)
     end
 
-    test "enforces temporal SLA threshold across multi-object checkpoints", %{pm4_session: session} do
+    test "enforces temporal SLA threshold across multi-object checkpoints", %{
+      pm4_session: session
+    } do
       t0 = ~U[2026-11-06 20:00:00Z]
       t1 = ~U[2026-11-06 20:00:30Z]
 

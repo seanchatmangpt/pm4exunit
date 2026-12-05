@@ -117,6 +117,7 @@ defmodule Pm4ExUnit.Conformance do
           |> Enum.with_index()
           |> Enum.map_reduce(@start_place, fn {activity, i}, cur ->
             out_place = if i == length(path) - 1, do: @end_place, else: "p#{k}_#{i}"
+
             transition = %{
               name: "t_#{k}_#{i}_#{activity}",
               label: activity,
@@ -188,7 +189,8 @@ defmodule Pm4ExUnit.Conformance do
 
     %{
       fitness:
-        0.5 * (1 - missing_ratio(missing, consumed)) + 0.5 * (1 - remaining_ratio(remaining, produced)),
+        0.5 * (1 - missing_ratio(missing, consumed)) +
+          0.5 * (1 - remaining_ratio(remaining, produced)),
       missing: missing,
       consumed: consumed,
       remaining: remaining,
@@ -250,13 +252,29 @@ defmodule Pm4ExUnit.Conformance do
                 |> Map.update(t.output, 1, fn n -> n + 1 end)
 
               {res, memo, expansions} =
-                dfs(idx + 1, next_marking, [{:fire, t, activity} | steps_rev], net, trace, memo, expansions + 1)
+                dfs(
+                  idx + 1,
+                  next_marking,
+                  [{:fire, t, activity} | steps_rev],
+                  net,
+                  trace,
+                  memo,
+                  expansions + 1
+                )
 
               {[{res, t} | results], memo, expansions}
 
             {:cannot, activity}, {results, memo, expansions} ->
               {res, memo, expansions} =
-                dfs(idx + 1, marking, [{:cannot, activity} | steps_rev], net, trace, memo, expansions + 1)
+                dfs(
+                  idx + 1,
+                  marking,
+                  [{:cannot, activity} | steps_rev],
+                  net,
+                  trace,
+                  memo,
+                  expansions + 1
+                )
 
               {[{res, :cannot} | results], memo, expansions}
           end)
